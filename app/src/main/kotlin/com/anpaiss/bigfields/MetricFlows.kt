@@ -95,7 +95,7 @@ private fun zones(metric: Metric, hub: BigFieldsExtension): Flow<Int?> {
     val zone = metric.zone ?: return flowOf(null)
     return hub.stream(zone.karooType).map { state ->
         (state as? StreamState.Streaming)?.dataPoint?.values
-            ?.let { ValuePicker.pick(it, ValuePicker.zoneFieldOf[zone]) }?.toInt()
+            ?.let { ValuePicker.pick(it, ValuePicker.zoneFieldOf[zone]) }?.let(zone::zoneOf)
     }
 }
 

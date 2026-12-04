@@ -61,6 +61,7 @@ object ValueFormatter {
             Kind.ARRIVAL -> clock(nowMs + v.roundToLong(), zone)
             Kind.CLOCK -> clock(nowMs, zone)
             Kind.MINUTES -> whole(v)
+            Kind.ICE_LEVEL -> when (v.roundToLong()) { 0L -> "LOW"; 1L -> "MED"; 2L -> "HIGH"; else -> MISSING }
         }
         return Formatted(text, unit, template)
     }
@@ -76,7 +77,7 @@ object ValueFormatter {
         Kind.GRADE, Kind.PERCENT -> "%"
         Kind.COUNT -> metric.unitLabel
         Kind.TEMPERATURE -> if (units.imperialTemperature) "°F" else "°C"
-        Kind.DURATION, Kind.DURATION_HM, Kind.ARRIVAL, Kind.CLOCK -> ""
+        Kind.DURATION, Kind.DURATION_HM, Kind.ARRIVAL, Kind.CLOCK, Kind.ICE_LEVEL -> ""
         Kind.MINUTES -> "MIN"
     }
 
@@ -92,6 +93,7 @@ object ValueFormatter {
         Kind.DURATION_HM -> "8:88"
         Kind.ARRIVAL, Kind.CLOCK -> "88:88"
         Kind.MINUTES -> "-88"
+        Kind.ICE_LEVEL -> "HIGH"
     }
 
     /**

@@ -17,12 +17,20 @@ enum class Kind {
     ARRIVAL,        // ms che mancano all'arrivo, mostrati come ora locale h:mm
     MINUTES,        // minuti interi con segno (Way Home di BetterETA: negativo = già tardi)
     CLOCK,          // ora locale, nessun dato Karoo
+    ICE_LEVEL,      // rischio ghiaccio di RideSafe 0-2, scritto LOW, MED, HIGH
 }
 
 /** Zona che colora il campo negli stili che hanno colori di stato. */
-enum class ZoneSource(val karooType: String) {
+enum class ZoneSource(val karooType: String, val iceLevel: Boolean = false) {
     HR(DataType.Type.HR_ZONE),
     POWER(DataType.Type.POWER_ZONE),
+    /** RideSafe's ice risk here and of the next zone, 0-2: coloured green, orange, red (zones 3, 4, 5). */
+    ICE_NOW("TYPE_EXT::ridesafe::ice-here", iceLevel = true),
+    ICE_NEXT("TYPE_EXT::ridesafe::ice-next-level", iceLevel = true),
+    ;
+
+    /** The zone 1..5 that colours the field, from the value of [karooType]. */
+    fun zoneOf(v: Double): Int? = if (!iceLevel) v.toInt() else when (v.toInt()) { 0 -> 3; 1 -> 4; 2 -> 5; else -> null }
 }
 
 /**

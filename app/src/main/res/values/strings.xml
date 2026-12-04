@@ -95,6 +95,16 @@
     <string name="f_range_margin_desc">boschRange: battery expected at the finish minus the alert limit; negative when the route does not fit</string>
     <string name="f_range_extra_climb_name">Big Extra Climb</string>
     <string name="f_range_extra_climb_desc">boschRange: the extra climbing the battery margin would still pay for</string>
+    <string name="f_nx_grade_name">Big Next Grade</string>
+    <string name="f_nx_grade_desc">RideSafe: MTB grade (S0-S5) of the next change of difficulty on the route</string>
+    <string name="f_nx_distance_name">Big Next Grade In</string>
+    <string name="f_nx_distance_desc">RideSafe: distance to the next change of MTB difficulty on the route</string>
+    <string name="f_nx_length_name">Big Next Grade Length</string>
+    <string name="f_nx_length_desc">RideSafe: how long the next stretch of different MTB difficulty is</string>
+    <string name="f_ice_now_name">Big Ice Risk</string>
+    <string name="f_ice_now_desc">RideSafe: ice risk where you ride now (low, medium, high), coloured green, orange, red</string>
+    <string name="f_ice_next_name">Big Ice Change In</string>
+    <string name="f_ice_next_desc">RideSafe: distance to the next zone of ice risk, coloured by the risk of that zone</string>
     <string name="f_rp_to_climb_name">Big To Climb</string>
     <string name="f_rp_to_climb_desc">RouteProfile: distance to the start of the next climb</string>
     <string name="f_rp_to_top_name">Big To The Top</string>

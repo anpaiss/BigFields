@@ -366,6 +366,41 @@
         icon="@drawable/ic_big_fields" />
 
     <DataType
+        typeId="nx-grade"
+        displayName="@string/f_nx_grade_name"
+        description="@string/f_nx_grade_desc"
+        graphical="true"
+        icon="@drawable/ic_big_fields" />
+
+    <DataType
+        typeId="nx-distance"
+        displayName="@string/f_nx_distance_name"
+        description="@string/f_nx_distance_desc"
+        graphical="true"
+        icon="@drawable/ic_big_fields" />
+
+    <DataType
+        typeId="nx-length"
+        displayName="@string/f_nx_length_name"
+        description="@string/f_nx_length_desc"
+        graphical="true"
+        icon="@drawable/ic_big_fields" />
+
+    <DataType
+        typeId="ice-now"
+        displayName="@string/f_ice_now_name"
+        description="@string/f_ice_now_desc"
+        graphical="true"
+        icon="@drawable/ic_big_fields" />
+
+    <DataType
+        typeId="ice-next"
+        displayName="@string/f_ice_next_name"
+        description="@string/f_ice_next_desc"
+        graphical="true"
+        icon="@drawable/ic_big_fields" />
+
+    <DataType
         typeId="be-top-at"
         displayName="@string/f_be_top_at_name"
         description="@string/f_be_top_at_desc"

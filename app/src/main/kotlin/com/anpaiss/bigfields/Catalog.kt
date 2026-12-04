@@ -70,6 +70,14 @@ object Catalog {
         Metric("rp-to-top", "TYPE_EXT::routeprofile::to-top", "TO TOP", Kind.SHORT_DISTANCE, 3700.0, "", field = null, scale = 1.0, negativeIsMissing = true),
         Metric("rp-up-to-top", "TYPE_EXT::routeprofile::up-to-top", "UP TO TOP", Kind.ELEVATION, 245.0, "", field = null, scale = 1.0, negativeIsMissing = true),
         Metric("rp-grade-to-top", "TYPE_EXT::routeprofile::grade-to-top", "TOP GRADE", Kind.GRADE, 8.0, "", field = null, scale = 1.0, negativeIsMissing = true),
+        // RideSafe (was NoExit, 2/12/2026): the next change of MTB difficulty on the route, grade 0-5 and metres, -1 = none.
+        Metric("nx-grade", "TYPE_EXT::ridesafe::next-grade", "NEXT GRADE", Kind.COUNT, 4.0, "S", template = "8", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S"),
+        Metric("nx-distance", "TYPE_EXT::ridesafe::next-distance", "NEXT GRADE IN", Kind.SHORT_DISTANCE, 1200.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S IN"),
+        Metric("nx-length", "TYPE_EXT::ridesafe::next-length", "NEXT GRADE LONG", Kind.SHORT_DISTANCE, 20.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "S LONG"),
+        // RideSafe (4/12/2026): ice risk where the rider is 0-2, route or not (-1 not yet, -2 no weather), metres to the
+        // next zone on the route (-1 none), coloured by the risk here and by the next zone's.
+        Metric("ice-now", "TYPE_EXT::ridesafe::ice-here", "ICE RISK", Kind.ICE_LEVEL, 1.0, "", zone = ZoneSource.ICE_NOW, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE"),
+        Metric("ice-next", "TYPE_EXT::ridesafe::ice-next", "ICE CHANGE IN", Kind.SHORT_DISTANCE, 350.0, "", zone = ZoneSource.ICE_NEXT, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE IN"),
         // BetterETA: the next climb's top, seconds (its own model; never the Karoo's times), -1 = no climb ahead.
         Metric("be-top-at", "TYPE_EXT::better-eta::eta-top-at", "AT THE TOP", Kind.ARRIVAL, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
         Metric("be-time-to-top", "TYPE_EXT::better-eta::eta-time-to-top", "TIME TO TOP", Kind.DURATION_HM, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true, short = "TOP IN"),

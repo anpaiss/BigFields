@@ -11,6 +11,15 @@ Karoo data fields in digits as large as the screen allows. Made for riders who w
 
 ![Two native fields next to a Big Page with two rows](docs/compare-two.png)
 
+## What's new in the next version (not released yet)
+
+- **Two RideSafe fields**: Big Ice Risk (LOW, MED, HIGH in green, orange, red) and Big Ice Change In, the distance to the next ice zone in that zone's colour (RideSafe is not public yet).
+- **Fixes**
+  - A field that reads another extension no longer stays blank when that extension sends nothing (not installed, no data); on a Big Page the other row no longer goes blank with it.
+  - Heart-rate and power zone 0 shows the accent colour, not zone 1's.
+  - The lap fields read the right values.
+  - Hidden pages no longer redraw after the settings close, and the h:mm fields no longer measure their digits every second.
+
 ## What's new in 1.1.1
 
 - **Big Page previews like the real page.** In the Karoo's field list the preview of a Big Page showed little more than its captions; it now shows the page in small, captions and digits.

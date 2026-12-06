@@ -4,12 +4,14 @@ import io.hammerhead.karooext.models.StreamState
 import io.hammerhead.karooext.models.ViewConfig
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
 /** Letture comuni a campi singoli e campi pagina. */
 
@@ -41,7 +43,22 @@ data class RowInput(val raw: Double?, val zone: Int?, val now: Long)
 
 /** Dati in corsa di un dato, aggiornati a ogni valore, zona o scatto d'orologio. */
 fun rowInput(metric: Metric, hub: BigFieldsExtension): Flow<RowInput> =
-    combine(values(metric, hub), zones(metric, hub), ticks(metric)) { raw, zone, now -> RowInput(raw, zone, now) }
+    combine(values(metric, hub).orNullAfter(SILENT_STREAM_MS), zones(metric, hub).orNullAfter(SILENT_STREAM_MS), ticks(metric)) {
+        raw, zone, now -> RowInput(raw, zone, now)
+    }
+
+/**
+ * A stream with nothing to say after this long counts as "no value": combine() waits for every input, so one
+ * silent stream (an extension not installed, a zone that never comes) kept the field blank, and on a Big Page
+ * the other row too (Gemini 7.A.1, 6/12/2026). Not at once: a "--" before the first real value would flash.
+ */
+private const val SILENT_STREAM_MS = 3_000L
+
+/** [this], with a null first if it has sent nothing within [ms]. */
+fun <T> Flow<T?>.orNullAfter(ms: Long): Flow<T?> = channelFlow {
+    val fallback = launch { delay(ms); send(null) }
+    collect { fallback.cancel(); send(it) }
+}
 
 /** Anteprima nell'editor profili: valore d'esempio, zona 3 per vedere i colori. */
 fun previewInput(metric: Metric): Flow<RowInput> = flowOf(RowInput(metric.sample, 3, System.currentTimeMillis()))

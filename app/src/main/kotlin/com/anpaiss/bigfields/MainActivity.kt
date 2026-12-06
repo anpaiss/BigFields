@@ -119,6 +119,7 @@ class MainActivity : AppCompatActivity() {
             Gravity.BOTTOM))
         host.addView(page, FrameLayout.LayoutParams(PAGE_W_PX, PAGE_H_PX))
         host.post {
+            if (host.width <= 0) return@post   // not measured yet: no height 0
             // Riquadro con le proporzioni della pagina: nessuna striscia vuota sotto
             val wantH = host.width * PAGE_H_PX / PAGE_W_PX
             if (host.layoutParams.height != wantH) host.layoutParams = host.layoutParams.apply { height = wantH }

@@ -37,6 +37,10 @@ android {
         versionName   = "1.1.1"
     }
 
+    buildFeatures {
+        buildConfig = true   // BuildConfig.VERSION_NAME for the KarooExtension version (it said "1")
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

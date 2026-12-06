@@ -54,15 +54,23 @@ class BigPageDataType(
                     metrics.zip(it.toList())
                 }
             }
-            val drawings = combine(inputs, look, hub.units) { rows, l, units ->
-                PageRenderer.drawing(rows.map { (m, input) -> frameOf(m, input, l, units, align) },
-                    cellW, cellH, dims, l.style)
+            // The frames first, distinct: the clock ticks every second but shows h:mm, and the digit heights
+            // are measured only when a frame changed (Gemini 7.A.4). Narrow cells get the short caption, as
+            // in the single field.
+            val frames = combine(inputs, look, hub.units) { rows, l, units ->
+                rows.map { (m, input) ->
+                    val f = frameOf(m, input, l, units, align)
+                    f.copy(label = CellGeometry.fittingLabel(cellW, f.label, m.label, m.short))
+                } to l.style
             }.distinctUntilChanged()
+            val drawings = frames.map { (rows, style) -> PageRenderer.drawing(rows, cellW, cellH, dims, style) }
             // Tornando visibile o alla chiusura dell'app il campo ridisegna sempre, anche
             // se per lui il disegno non è cambiato: il Karoo può averne perso uno (vedi Redraw).
-            val shown = if (config.preview) drawings else drawings.whileVisible(hub.visibleDataTypeIds, dataTypeId)
+            // The redraw request before the visibility filter: a hidden page does not draw (Gemini 7.A.2).
+            val requested = combine(drawings, Redraw.requests) { d, _ -> d }
+            val shown = if (config.preview) requested else requested.whileVisible(hub.visibleDataTypeIds, dataTypeId)
 
-            combine(shown, Redraw.requests) { d, _ -> d }.collect { d ->
+            shown.collect { d ->
                 if (!loggedSize) {
                     loggedSize = true
                     FieldLog.shared?.log("VIEW", "${Pages.typeId(page)} ${d.frames.size} righe, " +

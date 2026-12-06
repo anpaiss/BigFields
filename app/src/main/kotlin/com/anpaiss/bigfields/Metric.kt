@@ -25,12 +25,14 @@ enum class ZoneSource(val karooType: String, val iceLevel: Boolean = false) {
     HR(DataType.Type.HR_ZONE),
     POWER(DataType.Type.POWER_ZONE),
     /** RideSafe's ice risk here and of the next zone, 0-2: coloured green, orange, red (zones 3, 4, 5). */
-    ICE_NOW("TYPE_EXT::ridesafe::ice-here", iceLevel = true),
-    ICE_NEXT("TYPE_EXT::ridesafe::ice-next-level", iceLevel = true),
+    ICE_NOW(DataType.dataTypeId("ridesafe", "ice-here"), iceLevel = true),
+    ICE_NEXT(DataType.dataTypeId("ridesafe", "ice-next-level"), iceLevel = true),
     ;
 
     /** The zone 1..5 that colours the field, from the value of [karooType]. */
-    fun zoneOf(v: Double): Int? = if (!iceLevel) v.toInt() else when (v.toInt()) { 0 -> 3; 1 -> 4; 2 -> 5; else -> null }
+    fun zoneOf(v: Double): Int? =
+        // 0 is "below zone 1 / no zone": the accent colour, not zone 1's grey (Gemini 7.A.3); 6-7 stay zone 5
+        if (!iceLevel) v.toInt().takeIf { it >= 1 } else when (v.toInt()) { 0 -> 3; 1 -> 4; 2 -> 5; else -> null }
 }
 
 /**

@@ -88,8 +88,10 @@ class BigFieldDataType(
                 d.copy(digitH = CellGeometry.pageDigitHeight(d.digitH, onPage).toInt().toFloat())
             }.distinctUntilChanged()
             // Tornando visibile o alla chiusura dell'app il campo ridisegna sempre (vedi Redraw)
-            val shown = if (config.preview) sized else sized.whileVisible(hub.visibleDataTypeIds, dataTypeId)
-            combine(shown, Redraw.requests) { d, _ -> d }.collect { d ->
+            // The redraw request before the visibility filter: a hidden field does not draw (Gemini 7.A.2)
+            val requested = combine(sized, Redraw.requests) { d, _ -> d }
+            val shown = if (config.preview) requested else requested.whileVisible(hub.visibleDataTypeIds, dataTypeId)
+            shown.collect { d ->
                 if (!loggedSize) {
                     loggedSize = true
                     FieldLog.shared?.log("VIEW", "${metric.typeId} area numero ${d.w}x${d.h} px, cifre ${d.digitH.toInt()} px")

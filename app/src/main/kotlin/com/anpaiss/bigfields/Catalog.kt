@@ -1,5 +1,6 @@
 package com.anpaiss.bigfields
 
+import io.hammerhead.karooext.models.DataType
 import io.hammerhead.karooext.models.DataType.Field
 import io.hammerhead.karooext.models.DataType.Type
 
@@ -54,33 +55,33 @@ object Catalog {
         // BetterETA: minutes for arrival and time to go, seconds for Way Home and the next point, -1 = no estimate yet.
         // Way Home's minutes from BetterETA's "minutes left" stream: the Karoo passes another extension only the
         // main value of a stream, so the "allowance" key of eta-way-home never arrived (16/11/2026)
-        Metric("be-way-home", "TYPE_EXT::better-eta::eta-way-home-left", "WAY HOME", Kind.MINUTES, 38.0, "", field = Field.SINGLE, scale = 1.0 / 60.0, negativeIsMissing = false),
-        Metric("be-home-at", "TYPE_EXT::better-eta::eta-way-home", "HOME AT", Kind.ARRIVAL, 2880000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
-        Metric("be-arrival", "TYPE_EXT::better-eta::eta-absolute", "BETTER ETA", Kind.ARRIVAL, 3480000.0, "", field = Field.SINGLE, scale = 60_000.0, negativeIsMissing = true),
-        Metric("be-to-go", "TYPE_EXT::better-eta::eta-remaining", "BETTER TO GO", Kind.DURATION_HM, 3480000.0, "", field = Field.SINGLE, scale = 60_000.0, negativeIsMissing = true, short = "TO GO"),
-        Metric("be-next-poi", "TYPE_EXT::better-eta::eta-next-poi", "NEXT POINT", Kind.ARRIVAL, 1500000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
-        Metric("bosch-battery", "TYPE_EXT::bosch-data::bike_battery", "BIKE BATTERY", Kind.PERCENT, 64.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "BIKE BATT"),
-        Metric("bestie-battery", "TYPE_EXT::bosch-data::board_battery", "BESTIE BATT", Kind.PERCENT, 87.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "BESTIE"),
-        Metric("bosch-power", "TYPE_EXT::bosch-data::bike_power", "RIDER POWER", Kind.COUNT, 180.0, "W", field = null, scale = 1.0, negativeIsMissing = false, short = "RIDER  W"),
-        Metric("range-arrival", "TYPE_EXT::bosch-range::compact", "BATT AT END", Kind.PERCENT, 23.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "END BATT"),
-        Metric("range-margin", "TYPE_EXT::bosch-range::margin", "BATT MARGIN", Kind.PERCENT, 21.0, "", template = "-88", field = null, scale = 1.0, negativeIsMissing = false, short = "MARGIN"),
-        Metric("range-extra-climb", "TYPE_EXT::bosch-range::extra_climb", "EXTRA CLIMB", Kind.ELEVATION, 420.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "EXTRA UP"),
+        Metric("be-way-home", DataType.dataTypeId("better-eta", "eta-way-home-left"), "WAY HOME", Kind.MINUTES, 38.0, "", field = Field.SINGLE, scale = 1.0 / 60.0, negativeIsMissing = false),
+        Metric("be-home-at", DataType.dataTypeId("better-eta", "eta-way-home"), "HOME AT", Kind.ARRIVAL, 2880000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
+        Metric("be-arrival", DataType.dataTypeId("better-eta", "eta-absolute"), "BETTER ETA", Kind.ARRIVAL, 3480000.0, "", field = Field.SINGLE, scale = 60_000.0, negativeIsMissing = true),
+        Metric("be-to-go", DataType.dataTypeId("better-eta", "eta-remaining"), "BETTER TO GO", Kind.DURATION_HM, 3480000.0, "", field = Field.SINGLE, scale = 60_000.0, negativeIsMissing = true, short = "TO GO"),
+        Metric("be-next-poi", DataType.dataTypeId("better-eta", "eta-next-poi"), "NEXT POINT", Kind.ARRIVAL, 1500000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
+        Metric("bosch-battery", DataType.dataTypeId("bosch-data", "bike_battery"), "BIKE BATTERY", Kind.PERCENT, 64.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "BIKE BATT"),
+        Metric("bestie-battery", DataType.dataTypeId("bosch-data", "board_battery"), "BESTIE BATT", Kind.PERCENT, 87.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "BESTIE"),
+        Metric("bosch-power", DataType.dataTypeId("bosch-data", "bike_power"), "RIDER POWER", Kind.COUNT, 180.0, "W", field = null, scale = 1.0, negativeIsMissing = false, short = "RIDER  W"),
+        Metric("range-arrival", DataType.dataTypeId("bosch-range", "compact"), "BATT AT END", Kind.PERCENT, 23.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "END BATT"),
+        Metric("range-margin", DataType.dataTypeId("bosch-range", "margin"), "BATT MARGIN", Kind.PERCENT, 21.0, "", template = "-88", field = null, scale = 1.0, negativeIsMissing = false, short = "MARGIN"),
+        Metric("range-extra-climb", DataType.dataTypeId("bosch-range", "extra_climb"), "EXTRA CLIMB", Kind.ELEVATION, 420.0, "", field = null, scale = 1.0, negativeIsMissing = false, short = "EXTRA UP"),
         // RouteProfile (14/11/2026): the climbs ahead, metres and %, -1 = no climb ahead.
-        Metric("rp-to-climb", "TYPE_EXT::routeprofile::to-climb", "TO CLIMB", Kind.SHORT_DISTANCE, 1200.0, "", field = null, scale = 1.0, negativeIsMissing = true),
-        Metric("rp-to-top", "TYPE_EXT::routeprofile::to-top", "TO TOP", Kind.SHORT_DISTANCE, 3700.0, "", field = null, scale = 1.0, negativeIsMissing = true),
-        Metric("rp-up-to-top", "TYPE_EXT::routeprofile::up-to-top", "UP TO TOP", Kind.ELEVATION, 245.0, "", field = null, scale = 1.0, negativeIsMissing = true),
-        Metric("rp-grade-to-top", "TYPE_EXT::routeprofile::grade-to-top", "TOP GRADE", Kind.GRADE, 8.0, "", field = null, scale = 1.0, negativeIsMissing = true),
+        Metric("rp-to-climb", DataType.dataTypeId("routeprofile", "to-climb"), "TO CLIMB", Kind.SHORT_DISTANCE, 1200.0, "", field = null, scale = 1.0, negativeIsMissing = true),
+        Metric("rp-to-top", DataType.dataTypeId("routeprofile", "to-top"), "TO TOP", Kind.SHORT_DISTANCE, 3700.0, "", field = null, scale = 1.0, negativeIsMissing = true),
+        Metric("rp-up-to-top", DataType.dataTypeId("routeprofile", "up-to-top"), "UP TO TOP", Kind.ELEVATION, 245.0, "", field = null, scale = 1.0, negativeIsMissing = true),
+        Metric("rp-grade-to-top", DataType.dataTypeId("routeprofile", "grade-to-top"), "TOP GRADE", Kind.GRADE, 8.0, "", field = null, scale = 1.0, negativeIsMissing = true),
         // RideSafe (was NoExit, 2/12/2026): the next change of MTB difficulty on the route, grade 0-5 and metres, -1 = none.
-        Metric("nx-grade", "TYPE_EXT::ridesafe::next-grade", "NEXT GRADE", Kind.COUNT, 4.0, "S", template = "8", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S"),
-        Metric("nx-distance", "TYPE_EXT::ridesafe::next-distance", "NEXT GRADE IN", Kind.SHORT_DISTANCE, 1200.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S IN"),
-        Metric("nx-length", "TYPE_EXT::ridesafe::next-length", "NEXT GRADE LONG", Kind.SHORT_DISTANCE, 20.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "S LONG"),
+        Metric("nx-grade", DataType.dataTypeId("ridesafe", "next-grade"), "NEXT GRADE", Kind.COUNT, 4.0, "S", template = "8", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S"),
+        Metric("nx-distance", DataType.dataTypeId("ridesafe", "next-distance"), "NEXT GRADE IN", Kind.SHORT_DISTANCE, 1200.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S IN"),
+        Metric("nx-length", DataType.dataTypeId("ridesafe", "next-length"), "NEXT GRADE LONG", Kind.SHORT_DISTANCE, 20.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "S LONG"),
         // RideSafe (4/12/2026): ice risk where the rider is 0-2, route or not (-1 not yet, -2 no weather), metres to the
         // next zone on the route (-1 none), coloured by the risk here and by the next zone's.
-        Metric("ice-now", "TYPE_EXT::ridesafe::ice-here", "ICE RISK", Kind.ICE_LEVEL, 1.0, "", zone = ZoneSource.ICE_NOW, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE"),
-        Metric("ice-next", "TYPE_EXT::ridesafe::ice-next", "ICE CHANGE IN", Kind.SHORT_DISTANCE, 350.0, "", zone = ZoneSource.ICE_NEXT, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE IN"),
+        Metric("ice-now", DataType.dataTypeId("ridesafe", "ice-here"), "ICE RISK", Kind.ICE_LEVEL, 1.0, "", zone = ZoneSource.ICE_NOW, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE"),
+        Metric("ice-next", DataType.dataTypeId("ridesafe", "ice-next"), "ICE CHANGE IN", Kind.SHORT_DISTANCE, 350.0, "", zone = ZoneSource.ICE_NEXT, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE IN"),
         // BetterETA: the next climb's top, seconds (its own model; never the Karoo's times), -1 = no climb ahead.
-        Metric("be-top-at", "TYPE_EXT::better-eta::eta-top-at", "AT THE TOP", Kind.ARRIVAL, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
-        Metric("be-time-to-top", "TYPE_EXT::better-eta::eta-time-to-top", "TIME TO TOP", Kind.DURATION_HM, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true, short = "TOP IN"),
+        Metric("be-top-at", DataType.dataTypeId("better-eta", "eta-top-at"), "AT THE TOP", Kind.ARRIVAL, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
+        Metric("be-time-to-top", DataType.dataTypeId("better-eta", "eta-time-to-top"), "TIME TO TOP", Kind.DURATION_HM, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true, short = "TOP IN"),
     )
 
     fun byTypeId(typeId: String): Metric? = all.firstOrNull { it.typeId == typeId }

@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.update
  * connessione al Karoo e le poche cose che servono a tutti i campi: unità del
  * profilo utente e campi della pagina visibile.
  */
-class BigFieldsExtension : KarooExtension("big-fields", "1") {
+class BigFieldsExtension : KarooExtension("big-fields", BuildConfig.VERSION_NAME) {
 
     private lateinit var karooSystem: KarooSystemService
     private lateinit var log: FieldLog
@@ -40,7 +40,12 @@ class BigFieldsExtension : KarooExtension("big-fields", "1") {
 
     /** Righe dei campi pagina, indice 0 = Big Page 1. */
     val pageRows: StateFlow<List<List<String>>> = _pageRows
-    private val consumerIds = mutableListOf<String>()
+    private val consumerIds = mutableListOf<String>()   // filled once in the connect callback, emptied in onDestroy: under its lock
+    /**
+     * karoo-ext keeps the consumers across a reconnection and registers them again by itself, but calls the
+     * connect callback again: subscribing there each time doubled them (Gemini 7.A.5, 6/12/2026).
+     */
+    private var subscribed = false
 
     private val connected = MutableStateFlow(false)
     private val _units = MutableStateFlow(Units())
@@ -79,7 +84,11 @@ class BigFieldsExtension : KarooExtension("big-fields", "1") {
         karooSystem = KarooSystemService(applicationContext)
         karooSystem.connect { ok ->
             log.log("SYS", "Karoo connesso: $ok")
+            connected.value = ok
             if (!ok) return@connect
+            synchronized(consumerIds) {
+                if (subscribed) return@connect
+                subscribed = true
 
             consumerIds += karooSystem.addConsumer(
                 UserProfile.Params, { _ -> }, {}
@@ -114,8 +123,7 @@ class BigFieldsExtension : KarooExtension("big-fields", "1") {
                 }
                 _visible.value = ids
             }
-
-            connected.value = true
+            }
         }
     }
 
@@ -137,7 +145,8 @@ class BigFieldsExtension : KarooExtension("big-fields", "1") {
         connected.first { it }
         val id = karooSystem.addConsumer(
             OnStreamState.StartStreaming(karooType),
-            { err -> log.log("ERR", "Stream $karooType: $err") },
+            // an error is "no data" for the field, not silence that keeps its page from drawing (Gemini 7.A.1)
+            { err -> log.log("ERR", "Stream $karooType: $err"); trySend(StreamState.NotAvailable) },
             { close() },
         ) { event: OnStreamState -> trySend(event.state) }
         awaitClose { karooSystem.removeConsumer(id) }
@@ -151,8 +160,10 @@ class BigFieldsExtension : KarooExtension("big-fields", "1") {
     override fun onDestroy() {
         log.log("SYS", "=== BigFields fermato")
         prefs.unregister(prefsListener)
-        consumerIds.forEach { karooSystem.removeConsumer(it) }
-        consumerIds.clear()
+        synchronized(consumerIds) {
+            consumerIds.forEach { karooSystem.removeConsumer(it) }
+            consumerIds.clear()
+        }
         karooSystem.disconnect()
         super.onDestroy()
     }

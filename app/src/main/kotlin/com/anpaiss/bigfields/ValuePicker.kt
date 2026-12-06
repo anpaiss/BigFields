@@ -43,6 +43,10 @@ object ValuePicker {
         "temperature" to Field.TEMPERATURE,
         "battery" to Field.BATTERY_PERCENT,
         "calories" to Field.CALORIES,
+        "lap-time" to Field.ELAPSED_TIME,
+        "lap-distance" to Field.DISTANCE,
+        "lap-avg-speed" to Field.AVERAGE_SPEED,
+        "lap-power" to Field.AVERAGE_POWER,
     )
 
     /** Campo atteso per le zone che colorano i campi. */

@@ -41,12 +41,13 @@ object FieldFrames {
     ): FieldFrame {
         val f = ValueFormatter.format(metric, raw, units, nowMs, tz)
         val label = listOf(metric.label, f.unit).filter { it.isNotEmpty() }.joinToString("  ")
+        val style = if (metric.zone?.iceLevel == true) look.style.forIce else look.style
         if (none && metric.noneText != null && zoneLeft != null)
-            return FieldFrame(metric.label, metric.noneText, f.template, align, look.style.colorsFor(zoneLeft), look.showLabel, look.bannerRoom, look.font)
+            return FieldFrame(metric.label, metric.noneText, f.template, align, style.colorsFor(zoneLeft), look.showLabel, look.bannerRoom, look.font)
         val colors = when {
             metric.zone == null || raw == null -> look.style.colorsFor(null)
-            metric.zoneLeft != null -> look.style.colorsForSplit(zoneLeft, zone)
-            else -> look.style.colorsFor(zone)
+            metric.zoneLeft != null -> style.colorsForSplit(zoneLeft, zone)
+            else -> style.colorsFor(zone)
         }
         return FieldFrame(label, f.text, f.template, align, colors, look.showLabel, look.bannerRoom, look.font)
     }

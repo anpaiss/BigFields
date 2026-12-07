@@ -69,6 +69,11 @@ class FieldStyleTest {
             assertEquals("END", end.text)
             assertEquals(style.colorsFor(4), end.colors)
         }
+        // the Karoo styles colour the ice fields as Vivid, the others stay monochrome
+        val dark = Prefs.Look(FieldStyle.KAROO_DARK, true)
+        assertEquals(FieldStyle.VIVID.colorsForSplit(3, 5), FieldFrames.frame(ice, 350.0, 5, dark, Units(), Align.CENTER, 0L, utc, zoneLeft = 3).colors)
+        assertEquals(FieldStyle.VIVID.colorsFor(5), FieldFrames.frame(Catalog.byTypeId("ice-now")!!, 2.0, 5, dark, Units(), Align.CENTER, 0L, utc).colors)
+        assertEquals(FieldStyle.KAROO_DARK.colorsFor(null), FieldFrames.frame(Catalog.byTypeId("hr")!!, 170.0, 4, dark, Units(), Align.CENTER, 0L, utc).colors)
         // no ice data at all: still "--"
         val look = Prefs.Look(FieldStyle.VIVID, true)
         assertEquals("--", FieldFrames.frame(ice, null, null, look, Units(), Align.CENTER, 0L, utc, zoneLeft = null, none = true).text)

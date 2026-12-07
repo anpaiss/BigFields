@@ -105,7 +105,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tv_preview_title).text = "PREVIEW: BIG PAGE $previewPage WHILE NAVIGATING"
 
         val frames = prefs.pageRows(previewPage).mapNotNull { Catalog.byTypeId(it) }.map {
-            FieldFrames.frame(it, it.sample, 3, look, Units(), Align.CENTER, System.currentTimeMillis())
+            // the same sample as the Karoo's own preview (previewInput): Big Ice Change In shows its two colours
+            FieldFrames.frame(it, it.sample, if (it.zoneLeft != null) 4 else 3, look, Units(), Align.CENTER,
+                System.currentTimeMillis(), zoneLeft = 3)
         }
         val drawing = PageRenderer.drawing(frames, PAGE_W_PX, PAGE_H_PX, cellDims(resources), look.style)
         val host = findViewById<FrameLayout>(R.id.preview)

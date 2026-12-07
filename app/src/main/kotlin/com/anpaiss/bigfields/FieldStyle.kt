@@ -84,6 +84,12 @@ enum class FieldStyle(val label: String) {
     }
 
     /**
+     * The style that colours the ice fields: the Karoo styles, monochrome for everything else, take Vivid's colours
+     * there, since the ice risk is a warning and must not go black with them (Andrea, 7/12/2026).
+     */
+    val forIce: FieldStyle get() = if (this == KAROO_DARK || this == KAROO_LIGHT) VIVID else this
+
+    /**
      * Two zones side by side (Big Ice Change In: the risk here on the left, the next zone's on the right, Andrea
      * 7/12/2026), only in the styles that colour the fill. The number crosses both halves: black on both, so the
      * red half is the lighter red (black on it 5.3:1). The other styles show the right zone as before.

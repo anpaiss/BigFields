@@ -121,7 +121,9 @@ class BigFieldDataType(
         val c = f.colors
         if (c.bgRes != null) views.setInt(R.id.root, "setBackgroundResource", c.bgRes)
         else views.setInt(R.id.root, "setBackgroundColor", c.fill)
-        c.fillRight?.let { views.setInt(R.id.root_left, "setBackgroundColor", c.fill); views.setInt(R.id.root_right, "setBackgroundColor", it) }
+        // always set, transparent when not split: a view reapplied from a split frame must not keep its halves (Gemini 17.Q.1)
+        views.setInt(R.id.root_left, "setBackgroundColor", if (c.fillRight != null) c.fill else 0)
+        views.setInt(R.id.root_right, "setBackgroundColor", c.fillRight ?: 0)
         views.setTextColor(R.id.tv_label, c.label)
         views.setTextViewText(R.id.tv_label, f.label)
         views.setImageViewBitmap(R.id.iv_value, NumberRenderer.render(f.text, f.align, d.w, d.h, d.digitH, f.font))

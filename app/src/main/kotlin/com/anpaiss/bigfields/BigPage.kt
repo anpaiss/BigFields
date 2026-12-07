@@ -76,7 +76,8 @@ object PageRenderer {
             val c = f.colors
             if (c.bgRes != null) views.setInt(ROW[i], "setBackgroundResource", c.bgRes)
             else views.setInt(ROW[i], "setBackgroundColor", c.fill)
-            c.fillRight?.let { views.setInt(LEFT[i], "setBackgroundColor", c.fill); views.setInt(RIGHT[i], "setBackgroundColor", it) }
+            views.setInt(LEFT[i], "setBackgroundColor", if (c.fillRight != null) c.fill else 0)   // Gemini 17.Q.1
+            views.setInt(RIGHT[i], "setBackgroundColor", c.fillRight ?: 0)
             views.setTextColor(LABEL[i], c.label)
             views.setTextViewText(LABEL[i], f.label)
             views.setImageViewBitmap(VALUE[i], NumberRenderer.render(f.text, f.align, d.w, d.h, d.digitH, f.font))

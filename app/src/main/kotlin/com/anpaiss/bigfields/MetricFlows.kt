@@ -45,9 +45,13 @@ data class RowInput(val raw: Double?, val zone: Int?, val now: Long, val zoneLef
 fun rowInput(metric: Metric, hub: BigFieldsExtension): Flow<RowInput> =
     combine(values(metric, hub).orNullAfter(SILENT_STREAM_MS), zones(metric.zone, hub).orNullAfter(SILENT_STREAM_MS),
         zones(metric.zoneLeft, hub).orNullAfter(SILENT_STREAM_MS), ticks(metric)) { raw, zone, left, now ->
-        // a negative value with a [Metric.noneText] is "none", not missing
-        if (metric.noneText != null && raw != null && raw < 0) RowInput(null, zone, now, left, none = true)
-        else RowInput(raw, zone, now, left)
+        // -1 with a [Metric.noneText] is "none" (RideSafe: no change to the end); other negatives are missing
+        // (-2: no route, no weather), not END (Gemini 17.Q)
+        when {
+            metric.noneText != null && raw != null && raw == -1.0 -> RowInput(null, zone, now, left, none = true)
+            metric.noneText != null && raw != null && raw < 0 -> RowInput(null, zone, now, left)
+            else -> RowInput(raw, zone, now, left)
+        }
     }
 
 /**

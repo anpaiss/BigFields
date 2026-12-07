@@ -76,7 +76,7 @@ object Catalog {
         Metric("nx-distance", DataType.dataTypeId("ridesafe", "next-distance"), "NEXT GRADE IN", Kind.SHORT_DISTANCE, 1200.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S IN"),
         Metric("nx-length", DataType.dataTypeId("ridesafe", "next-length"), "NEXT GRADE LONG", Kind.SHORT_DISTANCE, 20.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "S LONG"),
         // RideSafe (4/12/2026): ice risk where the rider is 0-2, route or not (-1 not yet, -2 no weather), metres to the
-        // next zone on the route (-1 none), coloured by the risk here and by the next zone's: half and half, "END" in
+        // next zone on the route (-1 none, -2 not known), coloured by the risk here and by the next zone's: half and half, "END" in
         // the colour of here when nothing changes to the end of the route (7/12/2026).
         Metric("ice-now", DataType.dataTypeId("ridesafe", "ice-here"), "ICE RISK", Kind.ICE_LEVEL, 1.0, "", zone = ZoneSource.ICE_NOW, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE"),
         Metric("ice-next", DataType.dataTypeId("ridesafe", "ice-next"), "ICE CHANGE IN", Kind.SHORT_DISTANCE, 350.0, "", zone = ZoneSource.ICE_NEXT, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE IN",

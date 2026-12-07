@@ -414,4 +414,11 @@
         graphical="true"
         icon="@drawable/ic_big_fields" />
 
+    <DataType
+        typeId="be-far-point"
+        displayName="@string/f_be_far_point_name"
+        description="@string/f_be_far_point_desc"
+        graphical="true"
+        icon="@drawable/ic_big_fields" />
+
 </ExtensionInfo>

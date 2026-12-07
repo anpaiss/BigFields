@@ -76,12 +76,16 @@ object Catalog {
         Metric("nx-distance", DataType.dataTypeId("ridesafe", "next-distance"), "NEXT GRADE IN", Kind.SHORT_DISTANCE, 1200.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "NEXT S IN"),
         Metric("nx-length", DataType.dataTypeId("ridesafe", "next-length"), "NEXT GRADE LONG", Kind.SHORT_DISTANCE, 20.0, "", field = null, scale = 1.0, negativeIsMissing = true, short = "S LONG"),
         // RideSafe (4/12/2026): ice risk where the rider is 0-2, route or not (-1 not yet, -2 no weather), metres to the
-        // next zone on the route (-1 none), coloured by the risk here and by the next zone's.
+        // next zone on the route (-1 none), coloured by the risk here and by the next zone's: half and half, "END" in
+        // the colour of here when nothing changes to the end of the route (7/12/2026).
         Metric("ice-now", DataType.dataTypeId("ridesafe", "ice-here"), "ICE RISK", Kind.ICE_LEVEL, 1.0, "", zone = ZoneSource.ICE_NOW, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE"),
-        Metric("ice-next", DataType.dataTypeId("ridesafe", "ice-next"), "ICE CHANGE IN", Kind.SHORT_DISTANCE, 350.0, "", zone = ZoneSource.ICE_NEXT, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE IN"),
+        Metric("ice-next", DataType.dataTypeId("ridesafe", "ice-next"), "ICE CHANGE IN", Kind.SHORT_DISTANCE, 350.0, "", zone = ZoneSource.ICE_NEXT, field = null, scale = 1.0, negativeIsMissing = true, short = "ICE IN",
+            zoneLeft = ZoneSource.ICE_NOW, noneText = "END"),
         // BetterETA: the next climb's top, seconds (its own model; never the Karoo's times), -1 = no climb ahead.
         Metric("be-top-at", DataType.dataTypeId("better-eta", "eta-top-at"), "AT THE TOP", Kind.ARRIVAL, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true),
         Metric("be-time-to-top", DataType.dataTypeId("better-eta", "eta-time-to-top"), "TIME TO TOP", Kind.DURATION_HM, 1440000.0, "", field = Field.SINGLE, scale = 1000.0, negativeIsMissing = true, short = "TOP IN"),
+        // BetterETA: the distance to the farthest point of the route (the turnaround, or the top of a loop), m, -1 = not yet.
+        Metric("be-far-point", DataType.dataTypeId("better-eta", "eta-farthest"), "TO FAR POINT", Kind.DISTANCE, 12400.0, "", field = Field.SINGLE, scale = 1.0, negativeIsMissing = true, short = "FAR PT"),
     )
 
     fun byTypeId(typeId: String): Metric? = all.firstOrNull { it.typeId == typeId }

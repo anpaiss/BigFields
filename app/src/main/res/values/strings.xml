@@ -117,4 +117,6 @@
     <string name="f_be_top_at_desc">BetterETA: time of day at the top of the climb you are on, or of the next one</string>
     <string name="f_be_time_to_top_name">Big Time To Top</string>
     <string name="f_be_time_to_top_desc">BetterETA: how long to the top of the climb you are on, or of the next one</string>
+    <string name="f_be_far_point_name">Big To Far Point</string>
+    <string name="f_be_far_point_desc">BetterETA: distance to the farthest point of the route, where you turn around or the top of a loop</string>
 </resources>

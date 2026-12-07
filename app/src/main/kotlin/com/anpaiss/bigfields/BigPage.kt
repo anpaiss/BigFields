@@ -45,6 +45,8 @@ data class PageDrawing(
 object PageRenderer {
 
     private val ROW = intArrayOf(R.id.row_1, R.id.row_2)
+    private val LEFT = intArrayOf(R.id.row_1_left, R.id.row_2_left)
+    private val RIGHT = intArrayOf(R.id.row_1_right, R.id.row_2_right)
     private val LABEL = intArrayOf(R.id.tv_label_1, R.id.tv_label_2)
     private val VALUE = intArrayOf(R.id.iv_value_1, R.id.iv_value_2)
 
@@ -74,6 +76,7 @@ object PageRenderer {
             val c = f.colors
             if (c.bgRes != null) views.setInt(ROW[i], "setBackgroundResource", c.bgRes)
             else views.setInt(ROW[i], "setBackgroundColor", c.fill)
+            c.fillRight?.let { views.setInt(LEFT[i], "setBackgroundColor", c.fill); views.setInt(RIGHT[i], "setBackgroundColor", it) }
             views.setTextColor(LABEL[i], c.label)
             views.setTextViewText(LABEL[i], f.label)
             views.setImageViewBitmap(VALUE[i], NumberRenderer.render(f.text, f.align, d.w, d.h, d.digitH, f.font))

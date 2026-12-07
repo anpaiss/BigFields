@@ -13,7 +13,8 @@ Karoo data fields in digits as large as the screen allows. Made for riders who w
 
 ## What's new in the next version (not released yet)
 
-- **Two RideSafe fields**: Big Ice Risk (LOW, MED, HIGH in green, orange, red) and Big Ice Change In, the distance to the next ice zone in that zone's colour (RideSafe is not public yet).
+- **Two RideSafe fields**: Big Ice Risk (LOW, MED, HIGH in green, orange, red) and Big Ice Change In, the distance to the next ice zone: in the Vivid and Pastel styles the left half shows the risk where you are and the right half the next zone's, and END when the risk stays the same to the end of the route (RideSafe is not public yet).
+- **Big To Far Point** from BetterETA: the distance to the farthest point of the route, where you turn around or the top of a loop.
 - **Fixes**
   - A field that reads another extension no longer stays blank when that extension sends nothing (not installed, no data); on a Big Page the other row no longer goes blank with it.
   - Heart-rate and power zone 0 shows the accent colour, not zone 1's.

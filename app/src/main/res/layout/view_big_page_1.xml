@@ -9,37 +9,59 @@
     android:orientation="vertical"
     android:background="#000000">
 
-    <LinearLayout
+    <FrameLayout
         android:id="@+id/row_1"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="vertical"
-        android:paddingStart="@dimen/cell_pad_h"
-        android:paddingEnd="@dimen/cell_pad_h"
-        android:paddingTop="@dimen/cell_pad_top"
-        android:paddingBottom="@dimen/cell_pad_bottom"
         android:background="#000000">
 
-        <TextView
-            android:id="@+id/tv_label_1"
+        <!-- The two halves of a split colour (BigFields: ice risk here | the next zone's), left transparent otherwise -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/label_row"
-            android:gravity="center"
-            android:textStyle="bold"
-            android:textColor="#9E9E9E"
-            android:textSize="@dimen/label_text"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:includeFontPadding="false" />
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/row_1_left"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+            <FrameLayout
+                android:id="@+id/row_1_right"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+        </LinearLayout>
 
-        <ImageView
-            android:id="@+id/iv_value_1"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:scaleType="fitCenter"
-            android:contentDescription="@null" />
-    </LinearLayout>
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/cell_pad_h"
+            android:paddingEnd="@dimen/cell_pad_h"
+            android:paddingTop="@dimen/cell_pad_top"
+            android:paddingBottom="@dimen/cell_pad_bottom">
+
+            <TextView
+                android:id="@+id/tv_label_1"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/label_row"
+                android:gravity="center"
+                android:textStyle="bold"
+                android:textColor="#9E9E9E"
+                android:textSize="@dimen/label_text"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false" />
+
+            <ImageView
+                android:id="@+id/iv_value_1"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scaleType="fitCenter"
+                android:contentDescription="@null" />
+        </LinearLayout>
+    </FrameLayout>
 
 </LinearLayout>

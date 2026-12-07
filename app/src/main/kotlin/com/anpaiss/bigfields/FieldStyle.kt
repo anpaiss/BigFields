@@ -26,6 +26,8 @@ data class FieldColors(
     val bgRes: Int?,
     val label: Int,
     val value: Int,
+    /** The right half's fill when the field is split in two colours ([FieldStyle.colorsForSplit]), [fill] the left's. */
+    val fillRight: Int? = null,
 )
 
 /**
@@ -78,6 +80,21 @@ enum class FieldStyle(val label: String) {
 
             // Numero nel colore della zona su nero (min 5.3:1); bordo sottile.
             INK -> FieldColors(INK_FILL, R.drawable.bg_ink, GREY, zoneAccent(z))
+        }
+    }
+
+    /**
+     * Two zones side by side (Big Ice Change In: the risk here on the left, the next zone's on the right, Andrea
+     * 7/12/2026), only in the styles that colour the fill. The number crosses both halves: black on both, so the
+     * red half is the lighter red (black on it 5.3:1). The other styles show the right zone as before.
+     */
+    fun colorsForSplit(left: Int?, right: Int?): FieldColors {
+        if (left == null || right == null || left == right) return colorsFor(right ?: left)
+        fun vivid(z: Int) = if (z.coerceIn(1, 5) == 5) 0xFFF44336.toInt() else colorsFor(z).fill
+        return when (this) {
+            VIVID -> FieldColors(vivid(left), null, BLACK, BLACK, vivid(right))
+            PASTEL -> FieldColors(colorsFor(left).fill, null, BLACK, BLACK, colorsFor(right).fill)
+            else -> colorsFor(right)
         }
     }
 

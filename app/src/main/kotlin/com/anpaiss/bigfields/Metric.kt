@@ -61,4 +61,8 @@ data class Metric(
     val negativeIsMissing: Boolean = false,
     /** Didascalia per le celle strette, dove [label] non sta (16/11: "BIKE BAT…" in una mezza cella). */
     val short: String? = null,
+    /** The zone of the field's left half ([FieldStyle.colorsForSplit]); null = one colour. */
+    val zoneLeft: ZoneSource? = null,
+    /** Shown for a negative value instead of "--", in the left zone's colour (RideSafe: no change to the end). */
+    val noneText: String? = null,
 )

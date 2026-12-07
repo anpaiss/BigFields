@@ -39,12 +39,15 @@ fun rideLook(hub: BigFieldsExtension): Flow<Prefs.Look> =
 fun previewLook(hub: BigFieldsExtension): Flow<Prefs.Look> = hub.look.map { it.copy(bannerRoom = false) }
 
 /** Quello che arriva dal Karoo per un dato: valore grezzo, zona, istante. */
-data class RowInput(val raw: Double?, val zone: Int?, val now: Long)
+data class RowInput(val raw: Double?, val zone: Int?, val now: Long, val zoneLeft: Int? = null, val none: Boolean = false)
 
 /** Dati in corsa di un dato, aggiornati a ogni valore, zona o scatto d'orologio. */
 fun rowInput(metric: Metric, hub: BigFieldsExtension): Flow<RowInput> =
-    combine(values(metric, hub).orNullAfter(SILENT_STREAM_MS), zones(metric, hub).orNullAfter(SILENT_STREAM_MS), ticks(metric)) {
-        raw, zone, now -> RowInput(raw, zone, now)
+    combine(values(metric, hub).orNullAfter(SILENT_STREAM_MS), zones(metric.zone, hub).orNullAfter(SILENT_STREAM_MS),
+        zones(metric.zoneLeft, hub).orNullAfter(SILENT_STREAM_MS), ticks(metric)) { raw, zone, left, now ->
+        // a negative value with a [Metric.noneText] is "none", not missing
+        if (metric.noneText != null && raw != null && raw < 0) RowInput(null, zone, now, left, none = true)
+        else RowInput(raw, zone, now, left)
     }
 
 /**
@@ -61,7 +64,8 @@ fun <T> Flow<T?>.orNullAfter(ms: Long): Flow<T?> = channelFlow {
 }
 
 /** Anteprima nell'editor profili: valore d'esempio, zona 3 per vedere i colori. */
-fun previewInput(metric: Metric): Flow<RowInput> = flowOf(RowInput(metric.sample, 3, System.currentTimeMillis()))
+fun previewInput(metric: Metric): Flow<RowInput> =
+    flowOf(RowInput(metric.sample, if (metric.zoneLeft != null) 4 else 3, System.currentTimeMillis(), zoneLeft = 3))
 
 /**
  * Il frame di un dato con un aspetto dato. Una pagina calcola tutte le righe
@@ -71,7 +75,7 @@ fun previewInput(metric: Metric): Flow<RowInput> = flowOf(RowInput(metric.sample
 fun frameOf(metric: Metric, input: RowInput, look: Prefs.Look, units: Units, align: Align): FieldFrame {
     val shown = input.raw ?: if (look.sampleValues) metric.sample else null
     val zone = input.zone ?: if (look.sampleValues) 3 else null
-    return FieldFrames.frame(metric, shown, zone, look, units, align, input.now)
+    return FieldFrames.frame(metric, shown, zone, look, units, align, input.now, zoneLeft = input.zoneLeft, none = input.none)
 }
 
 /** Valore grezzo del dato; null quando manca. Registra nel log il primo stato e i cambi di stato. */
@@ -97,7 +101,7 @@ private fun values(metric: Metric, hub: BigFieldsExtension): Flow<Double?> {
         val values = (state as? StreamState.Streaming)?.dataPoint?.values ?: return@map null
         val expected = metric.field ?: ValuePicker.fieldOf[metric.typeId]
         val v = ValuePicker.pick(values, expected, strict = metric.field != null)
-            ?.let { if (metric.negativeIsMissing && it < 0) null else it * metric.scale }
+            ?.let { if (metric.negativeIsMissing && it < 0 && metric.noneText == null) null else it * metric.scale }
         // Più valori insieme: una riga di log la prima volta, per verificare il campo scelto
         if (values.size > 1 && !loggedFields) {
             loggedFields = true
@@ -108,8 +112,8 @@ private fun values(metric: Metric, hub: BigFieldsExtension): Flow<Double?> {
     }
 }
 
-private fun zones(metric: Metric, hub: BigFieldsExtension): Flow<Int?> {
-    val zone = metric.zone ?: return flowOf(null)
+private fun zones(zone: ZoneSource?, hub: BigFieldsExtension): Flow<Int?> {
+    zone ?: return flowOf(null)
     return hub.stream(zone.karooType).map { state ->
         (state as? StreamState.Streaming)?.dataPoint?.values
             ?.let { ValuePicker.pick(it, ValuePicker.zoneFieldOf[zone]) }?.let(zone::zoneOf)

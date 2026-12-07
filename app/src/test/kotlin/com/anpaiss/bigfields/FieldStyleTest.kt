@@ -49,6 +49,31 @@ class FieldStyleTest {
         assertEquals(plain, FieldFrames.frame(speed, 8.0, 4, look, Units(), Align.RIGHT, 0L, utc).colors)
     }
 
+    @Test fun `big ice change in, half the risk here and half the next zone's, END to the end of the route`() {
+        val utc = TimeZone.getTimeZone("UTC")
+        val ice = Catalog.byTypeId("ice-next")!!
+        for (style in listOf(FieldStyle.VIVID, FieldStyle.PASTEL)) {
+            val look = Prefs.Look(style, true)
+            val c = FieldFrames.frame(ice, 350.0, 5, look, Units(), Align.CENTER, 0L, utc, zoneLeft = 3).colors
+            assertEquals(style.colorsFor(3).fill, c.fill)
+            assertTrue(c.fillRight != null && c.fillRight != c.fill)
+            // the number crosses both halves: readable on each
+            assertTrue("$style", contrast(c.value, c.fill) >= 4.5 && contrast(c.value, c.fillRight!!) >= 4.5)
+            for (l in 3..5) for (r in 3..5) style.colorsForSplit(l, r).let { s ->
+                assertTrue("$style $l|$r", contrast(s.value, s.fill) >= 4.5 && contrast(s.value, s.fillRight ?: s.fill) >= 4.5)
+            }
+            // same zone both sides: one colour
+            assertEquals(style.colorsFor(4), FieldFrames.frame(ice, 350.0, 4, look, Units(), Align.CENTER, 0L, utc, zoneLeft = 4).colors)
+            // no change to the end: END in the colour of here
+            val end = FieldFrames.frame(ice, null, null, look, Units(), Align.CENTER, 0L, utc, zoneLeft = 4, none = true)
+            assertEquals("END", end.text)
+            assertEquals(style.colorsFor(4), end.colors)
+        }
+        // no ice data at all: still "--"
+        val look = Prefs.Look(FieldStyle.VIVID, true)
+        assertEquals("--", FieldFrames.frame(ice, null, null, look, Units(), Align.CENTER, 0L, utc, zoneLeft = null, none = true).text)
+    }
+
     @Test fun `label joins name and unit`() {
         val look = Prefs.Look(FieldStyle.KAROO_DARK, true)
         val utc = TimeZone.getTimeZone("UTC")

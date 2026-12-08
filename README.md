@@ -187,4 +187,6 @@ MIT, see [LICENSE](LICENSE). The bundled Barlow Condensed font is licensed under
 
 Built with [karoo-ext](https://github.com/hammerheadnav/karoo-ext) by Hammerhead, licensed under the Apache License 2.0.
 
+BigFields is an independent project, not affiliated with or endorsed by SRAM or Hammerhead. Hammerhead and Karoo are trademarks of SRAM, LLC.
+
 If you build on this code, or on its ideas, a mention is much appreciated: a link to this repository is enough.

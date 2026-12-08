@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- RideSafe's frost-or-ice buttons, opened by a tap on the ice fields -->
+    <queries>
+        <package android:name="com.anpaiss.ridesafe" />
+    </queries>
+
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_big_fields"

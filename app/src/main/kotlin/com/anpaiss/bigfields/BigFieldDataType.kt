@@ -63,6 +63,8 @@ class BigFieldDataType(
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         scope.launch {
             emitter.onNext(UpdateGraphicConfig(showHeader = false))
+            // RideSafe's ice fields: a tap marks frost or ice found here, as on RideSafe's own field (Andrea, 8/12/2026)
+            val tap = if (config.preview || metric.zone?.iceLevel != true) null else iceMarkTap(context)
 
             // Anteprima nell'editor: niente fascia, la cella è piccola e il banner lì non c'è
             val input = if (config.preview) previewInput(metric) else rowInput(metric, hub)
@@ -98,7 +100,7 @@ class BigFieldDataType(
                 }
                 val t0 = System.currentTimeMillis()
                 try {
-                    emitter.updateView(render(context, d))
+                    emitter.updateView(render(context, d).also { v -> tap?.let { v.setOnClickPendingIntent(R.id.root, it) } })
                 } catch (e: Exception) {
                     FieldLog.shared?.error("ERR", "Disegno di ${metric.typeId} fallito", e)
                 }
@@ -111,6 +113,17 @@ class BigFieldDataType(
             scope.cancel()
         }
     }
+
+    /** RideSafe's frost-or-ice buttons (exported for this); null without RideSafe installed. */
+    private fun iceMarkTap(context: Context): android.app.PendingIntent? {
+        val intent = android.content.Intent().setComponent(android.content.ComponentName(RIDESAFE, "$RIDESAFE.IceMarkActivity"))
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (context.packageManager.resolveActivity(intent, 0) == null) return null
+        return android.app.PendingIntent.getActivity(context, 0, intent,
+            android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)
+    }
+
+    private companion object { const val RIDESAFE = "com.anpaiss.ridesafe" }
 
     /** Un frame con l'area del numero e l'altezza delle cifre con cui disegnarlo. */
     private data class Drawing(val f: FieldFrame, val w: Int, val h: Int, val digitH: Float)

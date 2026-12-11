@@ -261,6 +261,13 @@
         icon="@drawable/ic_big_fields" />
 
     <DataType
+        typeId="gps"
+        displayName="@string/f_gps_name"
+        description="@string/f_gps_desc"
+        graphical="true"
+        icon="@drawable/ic_big_fields" />
+
+    <DataType
         typeId="be-way-home"
         displayName="@string/f_be_way_home_name"
         description="@string/f_be_way_home_desc"

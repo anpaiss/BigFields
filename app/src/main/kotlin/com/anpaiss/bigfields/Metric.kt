@@ -21,18 +21,29 @@ enum class Kind {
 }
 
 /** Zona che colora il campo negli stili che hanno colori di stato. */
-enum class ZoneSource(val karooType: String, val iceLevel: Boolean = false) {
+enum class ZoneSource(val karooType: String, val iceLevel: Boolean = false, val gpsAccuracy: Boolean = false) {
     HR(DataType.Type.HR_ZONE),
     POWER(DataType.Type.POWER_ZONE),
     /** RideSafe's ice risk here and of the next zone, 0-2: coloured green, orange, red (zones 3, 4, 5). */
     ICE_NOW(DataType.dataTypeId("ridesafe", "ice-here"), iceLevel = true),
     ICE_NEXT(DataType.dataTypeId("ridesafe", "ice-next-level"), iceLevel = true),
+    /** The Karoo's own GPS accuracy, metres: green up to 5 m, orange up to 15 m, red beyond (zones 3, 4, 5). */
+    GPS(DataType.Type.LOCATION, gpsAccuracy = true),
     ;
 
     /** The zone 1..5 that colours the field, from the value of [karooType]. */
     fun zoneOf(v: Double): Int? =
         // 0 is "below zone 1 / no zone": the accent colour, not zone 1's grey (Gemini 7.A.3); 6-7 stay zone 5
-        if (!iceLevel) v.toInt().takeIf { it >= 1 } else when (v.toInt()) { 0 -> 3; 1 -> 4; 2 -> 5; else -> null }
+        if (gpsAccuracy) when { v < 0 -> null; v <= GPS_GOOD_M -> 3; v <= GPS_FAIR_M -> 4; else -> 5 }
+        else if (!iceLevel) v.toInt().takeIf { it >= 1 } else when (v.toInt()) { 0 -> 3; 1 -> 4; 2 -> 5; else -> null }
+
+    /** Always in colour, in every style: the colour is what the field says (ice risk, GPS). */
+    val alwaysColoured: Boolean get() = iceLevel || gpsAccuracy
+
+    private companion object {
+        const val GPS_GOOD_M = 5.0
+        const val GPS_FAIR_M = 15.0
+    }
 }
 
 /**

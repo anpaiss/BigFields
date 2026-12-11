@@ -61,6 +61,8 @@ fun rowInput(metric: Metric, hub: BigFieldsExtension): Flow<RowInput> =
  */
 private const val SILENT_STREAM_MS = 3_000L
 
+private const val GPS_LOG_MS = 30_000L
+
 /** [this], with a null first if it has sent nothing within [ms]. */
 fun <T> Flow<T?>.orNullAfter(ms: Long): Flow<T?> = channelFlow {
     val fallback = launch { delay(ms); send(null) }
@@ -88,6 +90,7 @@ private fun values(metric: Metric, hub: BigFieldsExtension): Flow<Double?> {
     var logged = false
     var loggedFields = false
     var lastKind: String? = null
+    var lastGpsLog = 0L
     return hub.stream(type).onEach { state ->
         if (!logged) {
             logged = true
@@ -101,6 +104,14 @@ private fun values(metric: Metric, hub: BigFieldsExtension): Flow<Double?> {
                 if (state is StreamState.Streaming) " valori=${state.dataPoint.values}" else "")
         }
         lastKind = kind
+        // GPS accuracy in the log every half minute, to look back at how good the fix was along a ride (Andrea 9/12/2026)
+        if (metric.zone == ZoneSource.GPS && state is StreamState.Streaming) {
+            val now = System.currentTimeMillis()
+            if (now - lastGpsLog >= GPS_LOG_MS) {
+                lastGpsLog = now
+                FieldLog.shared?.log("GPS", "accuracy ${state.dataPoint.values[metric.field]?.let { "%.1f m".format(java.util.Locale.US, it) } ?: "--"}")
+            }
+        }
     }.map { state ->
         val values = (state as? StreamState.Streaming)?.dataPoint?.values ?: return@map null
         val expected = metric.field ?: ValuePicker.fieldOf[metric.typeId]

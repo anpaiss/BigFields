@@ -51,6 +51,8 @@ object Catalog {
         Metric("temperature",   Type.TEMPERATURE,                   "TEMP",         Kind.TEMPERATURE,      21.0),
         Metric("battery",       Type.BATTERY_PERCENT,               "BATTERY",      Kind.PERCENT,          64.0),
         Metric("calories",      Type.CALORIES,                      "CALORIES",     Kind.COUNT,           512.0, "KCAL", "8888"),
+        // The Karoo's GPS accuracy (9/12/2026): metres from its location stream, no permission of ours; coloured by itself
+        Metric("gps",           Type.LOCATION,                      "GPS ACCURACY", Kind.SHORT_DISTANCE,    4.0, zone = ZoneSource.GPS, field = Field.LOC_ACCURACY, short = "GPS"),
         // Our other extensions (12/11/2026): what they publish as a number, read with the right key and unit.
         // BetterETA: minutes for arrival and time to go, seconds for Way Home and the next point, -1 = no estimate yet.
         // Way Home's minutes from BetterETA's "minutes left" stream: the Karoo passes another extension only the

@@ -41,7 +41,7 @@ object FieldFrames {
     ): FieldFrame {
         val f = ValueFormatter.format(metric, raw, units, nowMs, tz)
         val label = listOf(metric.label, f.unit).filter { it.isNotEmpty() }.joinToString("  ")
-        val style = if (metric.zone?.iceLevel == true) look.style.forIce else look.style
+        val style = if (metric.zone?.alwaysColoured == true) look.style.forIce else look.style
         if (none && metric.noneText != null && zoneLeft != null)
             return FieldFrame(metric.label, metric.noneText, f.template, align, style.colorsFor(zoneLeft), look.showLabel, look.bannerRoom, look.font)
         val colors = when {

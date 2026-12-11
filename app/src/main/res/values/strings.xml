@@ -73,6 +73,8 @@
     <string name="f_battery_desc">Karoo battery, in large digits</string>
     <string name="f_calories_name">Big Calories</string>
     <string name="f_calories_desc">Energy burned, in large digits</string>
+    <string name="f_gps_name">Big GPS Accuracy</string>
+    <string name="f_gps_desc">How precise the GPS position is, in metres: green up to 5 m, orange up to 15 m, red beyond</string>
     <string name="f_be_way_home_name">Big Way Home</string>
     <string name="f_be_way_home_desc">BetterETA Way Home: minutes you can keep riding out before the way back lands after dusk</string>
     <string name="f_be_home_at_name">Big Home At</string>

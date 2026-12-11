@@ -53,6 +53,7 @@ object ValuePicker {
     val zoneFieldOf: Map<ZoneSource, String> = mapOf(
         ZoneSource.HR to Field.HR_ZONE,
         ZoneSource.POWER to Field.POWER_ZONE,
+        ZoneSource.GPS to Field.LOC_ACCURACY,
     )
 
     /**
